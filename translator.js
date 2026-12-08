@@ -31,6 +31,10 @@ const WH_EN = new Set(['who', 'whom', 'whose', 'which', 'what', 'when', 'where',
 const FINITE_ONLY_EN = new Set(['is', 'are', 'am', 'was', 'were', 'has', 'does', 'did']);
 // "I speak Boka", "written in Boka": after these verbs a name is the language, "Boka (language)"
 const DEGREE_EN = /^(almost|nearly|roughly|approximately|only|just|exactly|precisely|even|mostly|mainly|partly|chiefly|largely)$/;
+// "the very old man", "the most famous poems": a degree word before an adjective, inside the noun phrase
+const DEGREE_ADJ_EN = /^(very|really|most|least|quite|so|too|rather|fairly|pretty)$/;
+// "He is considered a poet.", "He was made king.": after these verbs in the passive, the noun is the subject's predicate
+const NAMING_EN = new Set(['consider', 'call', 'name', 'elect', 'appoint', 'crown', 'declare', 'deem', 'dub', 'title', 'term', 'label', 'proclaim', 'make']);
 const SPEECH_VERBS = /^(speak|write|read|learn|teach|understand|study|translate|talk|say|sing|pray)$/;
 // "lies on the floor", "lay down": after these, lie is "lie (down)", not "lie (falsehood)"
 const LIE_PLACE = new Set(['down', 'on', 'upon', 'in', 'inside', 'under', 'beneath', 'below', 'beside', 'near', 'at',
@@ -789,11 +793,24 @@ class Parser {
   adjOnly(t) {
     return !!(t && t.tags.has('Adverb') && lookup(this.L, [t.word], ['adjective']) && !lookup(this.L, [t.word], ['adverb']));
   }
+  // "very old", "most famous", "widely known" before a noun: the degree word belongs to the adjective
+  degreeAdjAt(i) {
+    const t = this.t[i], a = this.t[i + 1], prev = this.t[i - 1];
+    if (!t || !a || t.comma || t.coord || t.pron) return false;
+    // "well-known": compromise may read the first half as a noun
+    const hyphened = t.hyphen && lookup(this.L, [t.word], ['adverb']) && !lookup(this.L, [t.word], ['noun', 'adjective']);
+    if (!hyphened && (t.isAdj || !(t.isAdv || t.tags.has('Adverb')))) return false;
+    if (!hyphened && !DEGREE_ADJ_EN.test(t.word) && !(/ly$/.test(t.word) && !DEGREE_EN.test(t.word))) return false;
+    // "Most old people sleep.": without a determiner, most is the quantifier
+    if (/^(most|least)$/.test(t.word) && !(prev && (ARTICLES_EN[prev.word] || prev.possessive || prev.pron?.slots.includes('genitive')))) return false;
+    return (this.isAdjTok(a) || this.adjOnly(a) || this.degreeAdjAt(i + 1)) && !a.isNumber && !(a.comma && !this.isAdjTok(this.t[i + 2])) && this.nominalAt(i + 1);
+  }
   nominalAt(i) {
     // An adjective run ending in a noun, or a noun.
     for (let k = i; k < this.t.length; k++) {
       const t = this.t[k];
       if (this.isNounTok(t) || t.reciprocal) return true;
+      if (this.degreeAdjAt(k)) continue;
       // "no one"; "of 200, Afanagi": a number before a comma is the noun
       if (t.isNumber && (t.comma || t.semi || (!this.isNounTok(this.t[k + 1]) && !this.isAdjTok(this.t[k + 1])))) return true;
       if (this.isAdjTok(t) && t.comma && !this.isAdjTok(this.t[k + 1])) return false;   // "independent, trust"
@@ -840,6 +857,7 @@ class Parser {
     if (this.detAt(i)) return true;
     if (this.isNounTok(t)) return true;
     if (this.isAdjTok(t) && this.nominalAt(i)) return true;
+    if (this.degreeAdjAt(i)) return true;   // "really big houses"
     return !!lookup(this.L, [t.word], ['pronoun']) && !t.be;
   }
   // Does an NP start at i and a finite verb follow it?
@@ -881,6 +899,11 @@ class Parser {
     return false;
   }
   // Retag a word compromise read as a noun or adjective: "the rain stops", "was shining".
+  // The dictionary verb whose past participle t is: considered → consider
+  participleKey(t) {
+    return [this.L.infinitive(t.word), this.L.pastInfinitive(t.word), ...enRoots(t.word)]
+      .find(k => k && k !== t.word && /^(pp|pastpp)$/.test(this.L.verbFormOf(t.word, k) || '') && lookup(this.L, [k], ['verb'])) || null;
+  }
   asVerb(t, tense) {
     t.isNoun = false; t.isAdj = false; t.isVerb = true;
     t.tags = new Set([...t.tags].filter(x => x !== 'Noun' && x !== 'Plural' && x !== 'Adjective'));
@@ -1016,6 +1039,17 @@ class Parser {
         }
         if (this.adverbAt(this.i)) { c.front.push({ kind: 'adv', tok: this.next() }); continue; }
         if (t.prepEntry && !question && this.startsNP(this.i + 1)) { c.front.push(this.parsePP({ subject: true })); continue; }
+        // "After eating dinner, we slept.": the -ing phrase up to the comma takes the first place
+        if (t.prepEntry && !question && !t.comma && this.gerundAt(this.i + 1)) {
+          let k = this.i + 1;
+          while (this.t[k] && !this.t[k].comma && !this.t[k].end && !this.t[k].semi) k++;
+          if (this.t[k]?.comma && this.npThenFinite(k + 1)) {
+            const sub = new Parser(this.t.slice(this.i, k + 1), this.L);
+            c.front.push(sub.parsePP({}));
+            this.i = k + 1;
+            continue;
+          }
+        }
         // "At last we arrived": a preposition with an adjective alone takes the first place
         const a = this.peek(1);
         if (t.prepEntry && !question && a && !a.isNumber && !this.isVerbTok(a) && lookup(this.L, [a.word], ['adjective'])
@@ -1069,6 +1103,11 @@ class Parser {
   }
 
   // "Being old is hard", "Singing songs is fun": an -ing word with its own object or complement, then the verb
+  gerundAt(i) {
+    const t = this.t[i];
+    if (!t || !/ing$/.test(t.word) || t.phrase) return false;
+    return t.be === 'ung' || t.have === 'ung' || (t.isVerb && t.tags.has('Gerund') && !this.isAux(t));
+  }
   ingSubjectAt(i) {
     const t = this.t[i], n = this.t[i + 1];
     if (!t || !n || t.comma || !/ing$/.test(t.word) || this.isFinite(n)) return false;
@@ -1243,6 +1282,14 @@ class Parser {
         toks.push(this.next());
         continue;
       }
+      // "He was considered old.": compromise read the participle as an adjective; with more after it, it is the
+      // passive, and the participle goes to the end
+      if (last && last.be && this.isAdjTok(t) && !t.comma && !t.end && this.peek(1) && !this.peek(1).coord
+        && !lookup(this.L, [t.word], ['adjective']) && this.participleKey(t)) {
+        this.asVerb(t, 'PastTense');
+        toks.push(this.next());
+        continue;
+      }
       if (last && (last.modal || last.do) && !this.isVerbTok(t) && !t.prepEntry
         && lookup(this.L, [t.word, t.root, ...enRoots(t.word)], ['verb'])) {   // "can jump", "did not jump"
         this.asVerb(t, 'Infinitive');
@@ -1398,6 +1445,13 @@ class Parser {
   parsePP(opts) {
     const p = this.next();
     const degree = this.degreeBeforeNP(this.i) ? this.next() : null;
+    // "known for writing poems", "without saying a word": the -ing phrase is the preposition's object and stays
+    // with it (for ƿritung leeþs), up to the next verb
+    if (!p.comma && this.gerundAt(this.i)) {
+      const ing = { kind: 'main', front: [], rest: [], question: false };
+      ing.rest = [{ kind: 'raw', tok: this.next() }, ...this.parseRest(ing, { stopAtVerb: true })];
+      return { kind: 'pp', prep: p, degree, ing };
+    }
     if (!this.startsNP(this.i)) return { kind: 'particle', tok: p };
     let np = this.parseNP({ stopAtVerb: opts.stopAtVerb || opts.subject, preVerbal: opts.subject, ppPrep: p.word });
     // "by Swanders to the north, Rystokia to the west, and the Gulf to the east": each noun has its own
@@ -1535,6 +1589,13 @@ class Parser {
     for (;;) {   // adjectives, with "and", "or" or commas between them
       const a = this.peek();
       if (!a) break;
+      if (this.degreeAdjAt(this.i)) {   // þe feel ferne man
+        const prev = np.adjs[np.adjs.length - 1];
+        const degs = [];
+        while (this.degreeAdjAt(this.i)) degs.push(this.next());   // þe most ƿell-cooþen leeþs
+        np.adjs.push({ tok: this.next(), degs, sep: prev && prev.tok.comma ? ',' : null });
+        continue;
+      }
       if ((this.isAdjTok(a) || ADJECTIVE_LIKE.has(a.word) || this.adjOnly(a)) && !(a.isNumber && a.comma) && !(a.comma && !this.isAdjTok(this.peek(1))) && this.nominalAt(this.i + 1)) {
         const prev = np.adjs[np.adjs.length - 1];
         np.adjs.push({ tok: this.next(), sep: prev && prev.tok.comma ? ',' : null });
@@ -1603,7 +1664,9 @@ class Parser {
     // "two Quanese", "two sheep": a cardinal above one makes the phrase plural when the noun has no plural ending
     const many = np.adjs.some(a => a.tok.number && !a.tok.number.ordinal && a.tok.number.value > 1 && !/fold$/.test(a.tok.word));   // not "two-fold"
     // "two Boka"; not "an estimated 2001 population", "the 2001 population": a year after an article
-    np.number = det && det.number ? det.number : isPlural(head) || (many && !det) ? 'plural' : 'singular';
+    // "Three of the poets are old.": a count above one before "of" is plural
+    const countOf = head.isNumber && np.nouns.length === 1 && head.number && !head.number.ordinal && head.number.value > 1 && this.peek()?.word === 'of';
+    np.number = det && det.number ? det.number : isPlural(head) || (many && !det) || countOf ? 'plural' : 'singular';
     np.person = np.number === 'plural' ? 'pl' : '3sg';
     if (head.possessive && !opts.probe) {   // "the kitten's table": the kitten is the possessor
       const owned = this.parseSimpleNP({ ...opts, afterGenitive: true });
@@ -2079,7 +2142,8 @@ class Gen {
           // "The land is big, bordering the sea": the participle's object, not the predicate
           const ofPart = items.slice(0, k).some(y => y.kind === 'raw' && y.tok.isVerb && /ing$/.test(y.tok.word));
           const ofBeing = items.slice(0, k).some(y => y.kind === 'raw' && y.tok.be);   // "being the main spot": nominative
-          let kase = (copula && !ofPart) || ofBeing ? 'nominative' : 'accusative';
+          const named = ch?.passive && NAMING_EN.has(ch.main.root);   // "Hi is on leeþer beþinkod.": the subject's predicate
+          let kase = (copula && !ofPart) || ofBeing || named ? 'nominative' : 'accusative';
           if (!copula && next && next.kind === 'np' && !x.last.comma) kase = 'dative';   // give the kitten the table
           target.push(...this.genNP(x, kase));
           break;
@@ -2112,6 +2176,7 @@ class Gen {
   }
 
   genPP(pp) {
+    if (pp.ing) return [this.prepPiece(pp.prep), ...(pp.degree ? [this.genAdv(pp.degree)] : []), ...this.genIng(pp.ing)];
     const hit = pp.prep.prepEntry;
     const kase = (hit && this.L.prepCase.get(hit.entry.sw)) || 'dative';
     return [this.prepPiece(pp.prep), ...(pp.degree ? [this.genAdv(pp.degree)] : []), ...this.genNP(pp.np, kase)];
@@ -2224,6 +2289,7 @@ class Gen {
       }
       for (const a of np.adjs) {
         if (a.sep) out.push(a.sep === ',' ? { p: ',' } : this.conjPiece(a.sep));
+        for (const d of a.degs || []) out.push(this.genAdv(d));
         if (a.tok.number?.sw) {   // a cardinal takes no ending; an ordinal declines like an adjective: þe secounde king
           const n = a.tok.number;
           out.push(this.w(n.ordinal && !n.digits ? suffix(n.sw, G.adjectives.declensions[decl][number][kase]) : n.sw, a.tok));
