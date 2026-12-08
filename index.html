@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chron Project - Swanish Dictionary</title>
+<!-- The Kokoro voice (speech.js) runs on several threads only on a cross-origin isolated page. GitHub Pages can't
+     send the headers for that, so coi-serviceworker adds them; on the first visit it reloads the page once.
+     Chrome and Firefox get COEP credentialless, which also lets files from other sites load without CORP headers -->
+<script>window.coi = { coepCredentialless: () => !!(window.chrome || window.netscape) };</script>
+<script src="coi-serviceworker.js"></script>
+<meta name="description" content="Swanish dictionary and Kanish to Swanish translator.">
+<meta name="theme-color" content="#5f5cc9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chron Project">
+<meta property="og:title" content="Chron Project - Swanish Dictionary">
+<meta property="og:description" content="Swanish dictionary and Kanish to Swanish translator.">
+<meta property="og:url" content="https://chronproject.github.io/Swanish_dictionary/">
+<meta property="og:image" content="https://chronproject.github.io/img/seal.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235f5cc9'/%3E%3Ctext x='16' y='25' font-family='Georgia,serif' font-weight='bold' font-size='25' text-anchor='middle' fill='%23ffffff'%3E%C3%9E%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://chronproject.github.io/apple-touch-icon.png">
+<style>
+  /* After WordReference.com as it looked in 2006-2007 (archive.org): a purple banner, a lavender
+     Look up bar, a pale lavender column, a lavender form box with a black border, and word lists
+     striped white and lavender */
+  :root {
+    --page: #ffffff;
+    --col: #eeeeff;
+    --head: #5f5cc9;
+    --bar: #8e8ee6;
+    --box: #a3a3f3;
+    --text: #000000;
+    --muted: #666666;
+    --link: #0000cc;
+    --visited: #551a8b;
+    --field: #ffffff;
+    --field-line: #555555;
+    --thead: #e2e2f8;
+    --stripe: #e8e8fa;
+    --type: #5555bb;
+  }
+
+
+  html {
+    background: var(--page);
+  }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    font: 16px Arial, Helvetica, sans-serif;
+  }
+
+  a {
+    color: var(--link);
+  }
+
+  a:visited {
+    color: var(--visited);
+  }
+
+  button,
+  input {
+    font: 13px Arial, Helvetica, sans-serif;
+  }
+
+  #col {
+    box-sizing: border-box;
+    max-width: 800px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding-bottom: 16px;
+    background: var(--col);
+  }
+
+  #head {
+    padding: 3px 8px 5px;
+    background: var(--head);
+    color: #ffffff;
+    border-bottom: 1px solid #000000;
+    text-align: center;
+  }
+
+  #head .t {
+    font: bold 32px Arial, Helvetica, sans-serif;
+  }
+
+  #head .s {
+    font: bold 12px Arial, Helvetica, sans-serif;
+  }
+
+  #look {
+    margin: 0;
+    padding: 3px 8px;
+    background: var(--bar);
+    border-bottom: 1px solid #000000;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  #query {
+    width: 190px;
+    background: var(--field);
+    color: var(--text);
+  }
+
+  select {
+    font: 13px Arial, Helvetica, sans-serif;
+  }
+
+  #nav {
+    margin: 9px 0 14px;
+    text-align: center;
+  }
+
+  #nav a[aria-current] {
+    color: var(--text);
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .panel {
+    margin: 0 100px;
+  }
+
+  .panel.wide {
+    margin: 0 20px;
+  }
+
+  .panel p {
+    margin: 0 0 12px;
+  }
+
+  .panel h2 {
+    margin: 18px 0 4px;
+    font: bold 20px Arial, Helvetica, sans-serif;
+  }
+
+  /* Translator */
+
+  .form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+    padding: 8px 10px;
+    background: var(--box);
+    border: 1px solid #000000;
+  }
+
+  .form .h {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 22px;
+    font-weight: bold;
+  }
+
+  #kanish,
+  #result {
+    box-sizing: border-box;
+    width: 100%;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid var(--field-line);
+  }
+
+  /* as tall as the Swanish box beside it, when that grows */
+  #kanish {
+    display: block;
+    height: 100%;
+    min-height: 8.5em;
+    margin: 0;
+    padding: 2px 4px;
+    font: 15px "Times New Roman", Times, serif;
+    resize: vertical;
+  }
+
+  #result {
+    min-height: 8.5em;
+    padding: 4px 6px;
+    font: 16px "Times New Roman", Times, serif;
+  }
+
+  /* the Listen button while the speech isn't ready to play */
+  #speak .spin {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    vertical-align: -1px;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  #output {
+    min-height: 1.5em;
+  }
+
+  /* the Swanish in IPA, under it */
+  #ipa {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  #ipa:empty {
+    display: none;
+  }
+
+  .unknown,
+  .anglish {   /* cunaric: not in the sheet */
+    font-style: italic;
+  }
+
+  .alts {
+    border-bottom: 1px dotted currentColor;
+  }
+
+  #output .alts {
+    cursor: pointer;
+  }
+
+  #output .alts:hover,
+  #output .alts:focus {
+    background: var(--stripe);
+    outline: none;
+  }
+
+  .legend {
+    margin-top: 4px !important;
+    font-size: 14px;
+  }
+
+  #alts-menu {
+    position: absolute;
+    z-index: 10;
+    margin: 0;
+    padding: 1px;
+    list-style: none;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid #000000;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.35);
+    font: 16px "Times New Roman", Times, serif;
+  }
+
+  #alts-menu li {
+    padding: 1px 12px 1px 8px;
+    cursor: pointer;
+  }
+
+  #alts-menu li:hover,
+  #alts-menu li:focus {
+    background: #316ac5;
+    color: #ffffff;
+    outline: none;
+  }
+
+  #alts-menu li[aria-selected="true"] {
+    font-weight: bold;
+  }
+
+  /* Dictionary and affixes */
+
+  .found {
+    margin: 4px 0 8px;
+  }
+
+  .found .hw {
+    font: bold 22px Arial, Helvetica, sans-serif;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  table.words {
+    width: 100%;
+    background: var(--field);
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  table.words th {
+    padding: 5px 8px;
+    background: var(--thead);
+    text-align: left;
+    text-decoration: underline;
+  }
+
+  table.words td {
+    padding: 2px 8px;
+    vertical-align: top;
+  }
+
+  table.words tbody tr:nth-child(even) {
+    background: var(--stripe);
+  }
+
+  table.words .ipa {
+    color: var(--muted);
+    font-family: "Times New Roman", Times, serif;
+  }
+
+  table.words .type {
+    color: var(--type);
+  }
+
+  table.words .notes {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  #footer {
+    margin: 24px 20px 0;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  #source {
+    margin-top: 4px;
+  }
+
+  @media (max-width: 700px) {
+    #head .t {
+      font-size: 26px;
+    }
+
+    #query {
+      width: 130px;
+    }
+
+    .panel,
+    .panel.wide {
+      margin: 0 10px;
+    }
+
+    .form {
+      grid-template-columns: 1fr;
+    }
+
+    .form .h:nth-child(2) {
+      order: 1;
+      margin-top: 6px;
+    }
+
+    #result {
+      order: 2;
+      min-height: 5em;
+    }
+
+    #kanish {
+      min-height: 6em;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="col">
+
+<div id="head">
+  <div class="t">Swanish Dictionary</div>
+  <div class="s">Kanish to Swanish Translator and Swanish Dictionary</div>
+</div>
+<form id="look" role="search">
+  <label for="query">Dictionary Look up:</label>
+  <input type="text" id="query">
+  <select id="direction" aria-label="Look up in">
+    <option value="kanish">Kanish-Swanish</option>
+    <option value="swanish">Swanish-Kanish</option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+<nav id="nav" aria-label="Sections">
+  <a href="#translator">Translator</a> | <a href="#dictionary">Dictionary</a> | <a href="#affixes">Affixes</a>
+</nav>
+
+<div id="translator-panel" class="panel">
+  <p>The Swanish Dictionary is a free translation dictionary from Kanish into Swanish. Use at your own risk.
+  Type in the box below and the Swanish will appear beside it.</p>
+  <div class="form">
+    <label class="h" for="kanish">Enter Kanish text:</label>
+    <div class="h">Swanish: <button type="button" id="speak" title="Read the Swanish aloud" hidden>Listen</button></div>
+    <textarea id="kanish" spellcheck="false">The kitten jumped onto the table.</textarea>
+    <div id="result">
+      <div id="output" aria-live="polite">Loading...</div>
+      <div id="ipa" title="Pronunciation (IPA)"></div>
+    </div>
+  </div>
+  <p class="legend">Words in <span class="unknown">cunaric</span> aren't in the dictionary yet. They come from the Online Anglish Dictionary or stay Kanish.
+  Words with a <span class="alts">dotted line</span> have other translations. You can click one to pick another.</p>
+
+  <h2>Swanish Dictionary</h2>
+  <p>The <a href="#dictionary">Swanish dictionary</a> has <span id="stats">over two thousand</span> words, with their
+  pronunciations and forms. You can look words up in Swanish or in Kanish, and th and w find þ and ƿ.</p>
+  <h2>Affixes</h2>
+  <p>The <a href="#affixes">affix list</a> shows the endings that make new Swanish words.</p>
+</div>
+
+<div id="dictionary-panel" class="panel wide" hidden>
+  <div class="found"><span class="hw">Swanish Dictionary:</span> <span id="count"></span></div>
+  <div class="scroll">
+    <table class="words" id="words">
+      <thead><tr><th>Swanish</th><th>Kanish</th><th>Type</th><th>Forms and notes</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="affix-panel" class="panel wide" hidden>
+  <div class="found"><span class="hw">Affixes:</span></div>
+  <div class="scroll">
+    <table class="words" id="affixes">
+      <thead><tr><th>Affix</th><th>Kanish</th><th>Type</th><th>Notes</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="footer">
+  Speech by <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro</a> (<a href="kokoro/LICENSE-kokoro.txt">Apache License 2.0</a>)
+  and <a href="https://github.com/espeak-ng/espeak-ng">eSpeak NG</a> (<a href="espeak/COPYING">GNU GPL 3</a>)
+  <div id="source">Source: <a href="https://pure-english.github.io/dictionary/">Online Anglish Dictionary</a>, unless otherwise represented differently in sheet.</div>
+</div>
+</div>
+<script type="module">
+import nlp from 'https://cdn.jsdelivr.net/npm/compromise@14.21.0/+esm';
+import { createTranslator, spellingVariants, numberWords } from './translator.js';
+import { createSpeaker } from './speech.js';
+
+const $ = id => document.getElementById(id);
+const output = $('output');
+
+/* Sections: the address keeps the one shown (#dictionary, #affixes), so it can be linked to */
+
+const panels = { translator: 'translator-panel', dictionary: 'dictionary-panel', affixes: 'affix-panel' };
+function show(name) {
+  for (const [k, id] of Object.entries(panels)) $(id).hidden = k !== name;
+  for (const a of document.querySelectorAll('#nav a')) {
+    if (a.hash === '#' + name) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+}
+function go(name) {
+  if (!$(panels[name]).hidden) return;
+  show(name);
+  history.replaceState(null, '', name === 'translator' ? location.pathname + location.search : '#' + name);
+}
+const fromAddress = () => show(location.hash.slice(1) in panels ? location.hash.slice(1) : 'translator');
+fromAddress();
+addEventListener('hashchange', fromAddress);
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !(a.hash.slice(1) in panels)) return;
+  e.preventDefault();
+  go(a.hash.slice(1));
+});
+
+async function load(name) {
+  const r = await fetch(name, { cache: 'no-cache' });   // ask the server each time, so a sheet update shows at once
+  if (!r.ok) throw new Error(name + ': ' + r.status);
+  return r.json();
+}
+
+let dictionary, grammar;
+try {
+  [dictionary, grammar] = await Promise.all([load('dictionary.json'), load('grammar.json')]);
+} catch (e) {
+  output.textContent = "Couldn't load the dictionary.";
+  throw e;
+}
+let translator = createTranslator({ nlp, dictionary, grammar });
+
+/* Translator */
+
+// The reader's picks, Kanish word -> Swanish word. They last until the page is reloaded.
+const prefs = new Map();
+
+// The Swanish in IPA, in grey under it, as the speaker reads it (set once the speaker is made)
+let toIpa = null;
+const showIpa = () => { $('ipa').textContent = toIpa ? toIpa(output.textContent) : ''; };
+
+function translate() {
+  const result = translator.translate($('kanish').value, { prefs });
+  closeMenu();
+  output.replaceChildren();
+  result.sentences.forEach((sentence, i) => {
+    if (i) output.append(' ');
+    sentence.segments.forEach((seg, k) => {
+      // "Vosenland (ƿiþute ...)": a space before an opening bracket, none after it
+      if (seg.punct && !seg.open) { output.append(seg.text); return; }
+      if (k && !sentence.segments[k - 1].open && !sentence.segments[k - 1].glue) output.append(' ');
+      if (seg.punct) { output.append(seg.text); return; }
+      if (seg.alts && seg.key) { output.append(choice(seg)); return; }
+      const span = document.createElement('span');
+      span.textContent = seg.text;
+      if (seg.unknown) {
+        span.className = 'unknown';
+        span.title = 'Not in the dictionary';
+      } else if (seg.anglish) {
+        span.className = 'anglish';
+        span.title = 'From the Online Anglish Dictionary';
+      }
+      output.append(span);
+    });
+  });
+  showIpa();
+}
+
+// A word with other translations: clicking it opens a list of them. The sentence is translated again
+// with the pick, so the word gets the right ending.
+function choice(seg) {
+  const word = document.createElement('span');
+  word.className = seg.anglish ? 'alts anglish' : 'alts';
+  word.textContent = seg.text;
+  word.tabIndex = 0;
+  word.setAttribute('role', 'button');
+  word.setAttribute('aria-haspopup', 'listbox');
+  word.title = `Other translations of "${seg.kanish}"` + (seg.anglish ? ' (from the Online Anglish Dictionary)' : '');
+  word.addEventListener('click', e => {
+    e.stopPropagation();
+    if (menu.owner === word) closeMenu();
+    else openMenu(word, seg);
+  });
+  word.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      openMenu(word, seg);
+    }
+  });
+  return word;
+}
+
+const menu = document.createElement('ul');
+menu.id = 'alts-menu';
+menu.setAttribute('role', 'listbox');
+menu.hidden = true;
+document.body.append(menu);
+
+function openMenu(word, seg) {
+  const capital = seg.text.charAt(0) !== seg.text.charAt(0).toLowerCase();
+  menu.replaceChildren();
+  for (const w of [seg.text, ...seg.alts]) {
+    const item = document.createElement('li');
+    item.setAttribute('role', 'option');
+    item.tabIndex = -1;
+    item.textContent = capital ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+    if (w === seg.text) item.setAttribute('aria-selected', 'true');
+    item.addEventListener('click', e => {
+      e.stopPropagation();
+      pick(word, seg, w.toLowerCase());
+    });
+    menu.append(item);
+  }
+  menu.setAttribute('aria-label', `Translations of "${seg.kanish}"`);
+  menu.hidden = false;
+  menu.owner = word;
+  placeMenu();
+  menu.firstChild.focus();
+}
+
+// Under the word, kept inside the window
+function placeMenu() {
+  const box = menu.owner.getBoundingClientRect();
+  const left = Math.min(box.left, document.documentElement.clientWidth - menu.offsetWidth - 4);
+  menu.style.left = `${Math.max(0, left) + scrollX}px`;
+  menu.style.top = `${box.bottom + scrollY + 2}px`;
+}
+
+function closeMenu(refocus) {
+  if (menu.hidden) return;
+  const word = menu.owner;
+  menu.hidden = true;
+  menu.owner = null;
+  if (refocus && word) word.focus();
+}
+
+function pick(word, seg, value) {
+  const n = [...output.querySelectorAll('.alts')].indexOf(word);
+  prefs.set(seg.key, value);
+  translate();
+  output.querySelectorAll('.alts')[n]?.focus();
+}
+
+menu.addEventListener('keydown', e => {
+  const items = [...menu.children];
+  const at = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const step = e.key === 'ArrowDown' ? 1 : -1;
+    items[(at + step + items.length) % items.length].focus();
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    if (at >= 0) items[at].click();
+  } else if (e.key === 'Escape') {
+    closeMenu(true);
+  } else if (e.key === 'Tab') {
+    e.preventDefault();
+    closeMenu(true);
+  }
+});
+document.addEventListener('click', () => closeMenu());
+addEventListener('resize', () => { if (menu.owner) placeMenu(); });
+
+let timer;
+$('kanish').addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(translate, 200);
+});
+translate();
+
+// Words the sheet doesn't have come from the Online Anglish Dictionary, as the source line says. Its word list
+// loads from its own site after the page is ready; until then (or if it can't load) those words stay Kanish.
+fetch('https://pure-english.github.io/dictionary/english_to_anglish.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(anglish => {
+    if (!anglish) return;
+    translator = createTranslator({ nlp, dictionary, grammar, anglish });
+    translate();
+  })
+  .catch(() => {});
+
+/* Speaker: reads the Swanish aloud with the Kokoro voice (eSpeak NG when it can't load), loaded on the first click */
+
+const speak = $('speak');
+const LISTEN = 'Listen', STOP = 'Stop', LOADING = '<span class="spin"></span>Loading...';
+// "Loading..." with a spinning ring while there is nothing to play yet; a click stops either way
+const speaker = createSpeaker({ dictionary, grammar, numberWords: (n, ordinal) => numberWords(n, grammar, ordinal),
+  months: new Set((grammar.calendar?.months || []).flatMap(m => [m.name, m.other]).filter(Boolean)),
+  onStatus: s => {
+    speak.innerHTML = s === 'loading' ? LOADING : STOP;
+    speak.title = s === 'loading' ? 'Getting the speech ready (click to cancel)' : 'Stop reading';
+  } });
+toIpa = speaker.ipa;
+showIpa();
+let speaking = false;
+speak.hidden = false;
+speak.addEventListener('click', async () => {
+  if (speaking) { speaker.stop(); return; }
+  const text = output.textContent.trim();
+  if (!text) return;
+  speaking = true;
+  let failed = false;
+  try {
+    await speaker.speak(text);
+  } catch (e) {
+    failed = true;
+    console.error(e);
+  } finally {
+    speaking = false;
+    speak.innerHTML = LISTEN;
+    speak.title = failed ? "Couldn't load the speaker" : 'Read the Swanish aloud';
+  }
+});
+
+/* Dictionary */
+
+// Search finds þ and ƿ when you type th and w.
+const fold = s => (s || '').toLowerCase().replace(/ƿ/g, 'w').replace(/þ/g, 'th');
+
+function addRow(tbody, word, ipa, e) {
+  const tr = tbody.insertRow();
+  const head = tr.insertCell();
+  const b = document.createElement('b');
+  b.textContent = word;
+  head.append(b);
+  if (ipa) {
+    const span = document.createElement('span');
+    span.className = 'ipa';
+    span.textContent = ipa;
+    head.append(' ', span);
+  }
+  tr.insertCell().textContent = e.kanish || '';
+  const type = tr.insertCell();
+  type.className = 'type';
+  type.textContent = e.type || '';
+  const more = tr.insertCell();
+  if (e.forms) {
+    const div = document.createElement('div');
+    div.textContent = e.forms;
+    more.append(div);
+  }
+  if (e.notes) {
+    const div = document.createElement('div');
+    div.className = 'notes';
+    div.textContent = e.notes;
+    more.append(div);
+  }
+}
+
+function showWords() {
+  const q = fold($('query').value.trim());
+  const qs = [q, ...spellingVariants(q)];   // color finds colour
+  const field = $('direction').value;       // kanish or swanish
+  const tbody = $('words').tBodies[0];
+  tbody.replaceChildren();
+  let n = 0;
+  for (const e of dictionary.entries) {
+    if (q && !qs.some(x => fold(e[field]).includes(x))) continue;
+    addRow(tbody, e.swanish, e.ipa, e);
+    n++;
+  }
+  const total = dictionary.entries.length;
+  $('count').textContent = q ? `${n} of ${total} words` : `${total} words`;
+}
+
+// Search (or Enter) in the Look up bar searches the dictionary and shows it
+$('look').addEventListener('submit', e => {
+  e.preventDefault();
+  showWords();
+  go('dictionary');
+});
+showWords();
+$('stats').textContent = dictionary.entries.length.toLocaleString('en');
+
+const affixes = $('affixes').tBodies[0];
+for (const a of dictionary.affixes) addRow(affixes, a.affix, a.ipa, a);
+
+</script>
+</body>
+</html>

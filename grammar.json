@@ -1,0 +1,1410 @@
+{
+  "source": "Swanish sheet, Grammar tab",
+  "cases": {
+    "nominative": {
+      "function": "Subject",
+      "alsoUsedFor": "Predicate noun after be",
+      "example": {
+        "swanish": "Þe muser cit ƿalkode.",
+        "kanish": "The kitten walked."
+      }
+    },
+    "accusative": {
+      "function": "Direct object",
+      "alsoUsedFor": "Goal of motion (atot, intot, anlong, abute, at)",
+      "example": {
+        "swanish": "Hoo litode at þen muser cit.",
+        "kanish": "She looked at the kitten."
+      }
+    },
+    "dative": {
+      "function": "Indirect object",
+      "alsoUsedFor": "Location (in, bi); object of ef and tot",
+      "example": {
+        "swanish": "Sum ef þem folken scoutode.",
+        "kanish": "Some of the people shouted."
+      }
+    },
+    "genitive": {
+      "function": "Possessor",
+      "alsoUsedFor": "Relation “of”",
+      "example": {
+        "swanish": "Þes muser cites beed.",
+        "kanish": "The kitten's table."
+      }
+    }
+  },
+  "articles": {
+    "rule": "The article depends on case and definiteness. Singular: þe (nominative), þen (accusative), þem (dative), þes (genitive). Plural: þe, þe, þem, þer (respectively). Noun is modified by -es in the genitive singular and -s in plural, while it's modified by -en in the dative plural. Other singular forms have no ending.",
+    "definite": {
+      "singular": {
+        "nominative": "þe",
+        "accusative": "þen",
+        "dative": "þem",
+        "genitive": "þes"
+      },
+      "plural": {
+        "nominative": "þe",
+        "accusative": "þe",
+        "dative": "þem",
+        "genitive": "þer"
+      }
+    },
+    "indefinite": {
+      "singular": {
+        "nominative": "on",
+        "accusative": "onen",
+        "dative": "onem",
+        "genitive": "onnes"
+      }
+    },
+    "notes": [
+      "beed means “table”."
+    ]
+  },
+  "nouns": {
+    "endings": {
+      "singular": {
+        "nominative": "",
+        "accusative": "",
+        "dative": "",
+        "genitive": "es"
+      },
+      "plural": {
+        "nominative": "s",
+        "accusative": "s",
+        "dative": "en",
+        "genitive": "s"
+      }
+    },
+    "example": "beed"
+  },
+  "pronouns": [
+    {
+      "person": "1st person singular",
+      "forms": {
+        "nominative": "ik",
+        "accusative": "mik",
+        "dative": "me",
+        "genitive": "my",
+        "possessive": "myn"
+      },
+      "kanish": "I / me / me / my / mine"
+    },
+    {
+      "person": "2nd person (one or many)",
+      "forms": {
+        "nominative": "you",
+        "accusative": "yir",
+        "dative": "yir",
+        "genitive": "youre",
+        "possessive": "youres"
+      },
+      "kanish": "you / you / you / your / yours"
+    },
+    {
+      "person": "3rd person singular: he",
+      "forms": {
+        "nominative": "hi",
+        "accusative": "hin",
+        "dative": "hin",
+        "genitive": "hies",
+        "possessive": "hies"
+      },
+      "kanish": "he / him / him / his / his"
+    },
+    {
+      "person": "3rd person singular: she",
+      "forms": {
+        "nominative": "hoo",
+        "accusative": "hir",
+        "dative": "hir",
+        "genitive": "hir",
+        "possessive": "hires"
+      },
+      "kanish": "she / her / her / her / hers"
+    },
+    {
+      "person": "3rd person singular: it",
+      "forms": {
+        "nominative": "it",
+        "accusative": "it",
+        "dative": "it",
+        "genitive": "ites",
+        "possessive": "ites"
+      },
+      "kanish": "it / it / it / its / its"
+    },
+    {
+      "person": "1st person plural",
+      "forms": {
+        "nominative": "ƿe",
+        "accusative": "us",
+        "dative": "us",
+        "genitive": "oure",
+        "possessive": "oures"
+      },
+      "kanish": "we / us / us / our / ours"
+    },
+    {
+      "person": "3rd person plural",
+      "forms": {
+        "nominative": "þey",
+        "accusative": "þem",
+        "dative": "þem",
+        "genitive": "þer",
+        "possessive": "þeres"
+      },
+      "kanish": "they / them / them / their / theirs"
+    },
+    {
+      "person": "Interrogative",
+      "forms": {
+        "nominative": "hƿo",
+        "accusative": "hƿom",
+        "dative": "hƿom",
+        "genitive": "hƿos",
+        "possessive": "hƿos"
+      },
+      "kanish": "who / whom / whom / whose / whose"
+    }
+  ],
+  "adjectives": {
+    "rule": "An adjective agrees with its noun in case and number, while its ending depends on the article. After the definite article þe it takes the weak declension: -e in the nominative singular, -en in all other forms. Without an article it takes the strong declension: singular -en (accusative), -em (dative), -es (genitive); plural -e (nominative, accusative), -en (dative), -er (genitive); the nominative singular has no ending. After the indefinite article 'on' it takes the mixed declension where there is no ending in the nominative singular (on ƿild deer), and the weak ending -en in all other cases.",
+    "declensions": {
+      "weak": {
+        "singular": {
+          "nominative": "e",
+          "accusative": "en",
+          "dative": "en",
+          "genitive": "en"
+        },
+        "plural": {
+          "nominative": "en",
+          "accusative": "en",
+          "dative": "en",
+          "genitive": "en"
+        }
+      },
+      "mixed": {
+        "singular": {
+          "nominative": "",
+          "accusative": "en",
+          "dative": "en",
+          "genitive": "en"
+        },
+        "plural": {
+          "nominative": "en",
+          "accusative": "en",
+          "dative": "en",
+          "genitive": "en"
+        }
+      },
+      "strong": {
+        "singular": {
+          "nominative": "",
+          "accusative": "en",
+          "dative": "em",
+          "genitive": "es"
+        },
+        "plural": {
+          "nominative": "e",
+          "accusative": "e",
+          "dative": "en",
+          "genitive": "er"
+        }
+      }
+    },
+    "after": [
+      {
+        "words": [
+          "þe",
+          "þis",
+          "þat",
+          "hƿic"
+        ],
+        "declension": "weak",
+        "example": "þis ƿilde deer"
+      },
+      {
+        "words": [
+          "possessives"
+        ],
+        "declension": "mixed",
+        "example": "my ƿild deer"
+      },
+      {
+        "words": [
+          "on"
+        ],
+        "declension": "mixed",
+        "plural": "no plural",
+        "example": "on ƿild deer"
+      },
+      {
+        "words": [
+          "no determiner"
+        ],
+        "declension": "strong",
+        "example": "ƿild deer"
+      }
+    ],
+    "notes": [
+      "ƿild “wild”, deer “animal” (compare “ƿild deers” in More examples). In More examples, “Þe torgt Sile” would become “Þe torgte Sile”."
+    ],
+    "examples": {
+      "weak": {
+        "singular": {
+          "nominative": "þe ƿilde deer",
+          "accusative": "þen ƿilden deer",
+          "dative": "þem ƿilden deer",
+          "genitive": "þes ƿilden deeres"
+        },
+        "plural": {
+          "nominative": "þe ƿilden deers",
+          "accusative": "þe ƿilden deers",
+          "dative": "þem ƿilden deeren",
+          "genitive": "þer ƿilden deers"
+        }
+      },
+      "strong": {
+        "singular": {
+          "nominative": "ƿild deer",
+          "accusative": "ƿilden deer",
+          "dative": "ƿildem deer",
+          "genitive": "ƿildes deeres"
+        },
+        "plural": {
+          "nominative": "ƿilde deers",
+          "accusative": "ƿilde deers",
+          "dative": "ƿilden deeren",
+          "genitive": "ƿilder deers"
+        }
+      },
+      "mixed": {
+        "singular": {
+          "nominative": "on ƿild deer",
+          "accusative": "onen ƿilden deer",
+          "dative": "onem ƿilden deer",
+          "genitive": "onnes ƿilden deeres"
+        }
+      }
+    }
+  },
+  "determiners": {
+    "rule": "Determiners precede the noun. The articles are covered in section 3. Possessives and the quantifiers listed below have no case endings.",
+    "demonstratives": {
+      "þis": {
+        "singular": {
+          "nominative": "þis",
+          "accusative": "þisen",
+          "dative": "þisem",
+          "genitive": "þises"
+        },
+        "plural": {
+          "nominative": "þise",
+          "accusative": "þise",
+          "dative": "þisen",
+          "genitive": "þiser"
+        }
+      },
+      "þat": {
+        "singular": {
+          "nominative": "þat",
+          "accusative": "þaten",
+          "dative": "þatem",
+          "genitive": "þates"
+        },
+        "plural": {
+          "nominative": "þate",
+          "accusative": "þate",
+          "dative": "þaten",
+          "genitive": "þater"
+        }
+      },
+      "hƿic": {
+        "singular": {
+          "nominative": "hƿic",
+          "accusative": "hƿicen",
+          "dative": "hƿicem",
+          "genitive": "hƿices"
+        },
+        "plural": {
+          "nominative": "hƿice",
+          "accusative": "hƿice",
+          "dative": "hƿicen",
+          "genitive": "hƿicer"
+        }
+      }
+    },
+    "quantifiers": [
+      {
+        "word": "all",
+        "type": "quantifier",
+        "construction": "Directly before the noun; the adjective is strong",
+        "example": {
+          "swanish": "All ƿilde deers ƿalkode.",
+          "kanish": "All wild animals walked."
+        }
+      },
+      {
+        "word": "sum",
+        "type": "quantifier",
+        "construction": "Directly before the noun; the adjective is strong",
+        "example": {
+          "swanish": "Sum ƿilde deers ƿalkode.",
+          "kanish": "Some wild animals walked."
+        }
+      },
+      {
+        "word": "feel",
+        "type": "quantifier",
+        "construction": "Directly before the noun; the adjective is strong",
+        "example": {
+          "swanish": "Feel ƿilde deers ƿalkode.",
+          "kanish": "Many wild animals walked."
+        }
+      },
+      {
+        "word": "oþ",
+        "type": "other",
+        "construction": "Strong endings, like an adjective",
+        "example": {
+          "swanish": "Oþe deers ƿalkode.",
+          "kanish": "Other animals walked."
+        }
+      }
+    ],
+    "notes": [
+      "The adjective after a demonstrative is weak. The demonstrative þat and the conjunction þat (section 8) are the same word."
+    ]
+  },
+  "verbs": {
+    "rule": "Whether a verb is weak or strong depends on the verb.",
+    "forms": {
+      "present": {
+        "formation": "stem; -es in the 3rd person singular",
+        "example": {
+          "swanish": "Þe Sile sceenes.",
+          "kanish": "The sun shines."
+        }
+      },
+      "progressive": {
+        "formation": "be + stem + -ung",
+        "example": {
+          "swanish": "Þe Sile is sceenung; þe Sile ƿas sceenung.",
+          "kanish": "The sun is shining; the sun was shining."
+        }
+      },
+      "past (weak)": {
+        "formation": "stem + -ode",
+        "example": {
+          "swanish": "Þe Sile sceenode.",
+          "kanish": "The sun shone."
+        }
+      },
+      "past participle": {
+        "formation": "weak: ge- + stem + -od; strong: ge- + stem + -en, sometimes with a vowel change",
+        "example": {
+          "swanish": "gesceenod, gesungen",
+          "kanish": "shone, sung"
+        }
+      },
+      "perfect": {
+        "formation": "haf + past participle",
+        "example": {
+          "swanish": "Þe Sile hef gesceenod; þe Sile hed gesceenod.",
+          "kanish": "The sun has shone; the sun had shone."
+        }
+      },
+      "perfect progressive": {
+        "formation": "haf + gebeen + stem + -ung",
+        "example": {
+          "swanish": "Þe Sile hef gebeen sceenung; þe Sile hed gebeen sceenung.",
+          "kanish": "The sun has been shining; the sun had been shining."
+        }
+      },
+      "future": {
+        "formation": "ƿill + stem",
+        "example": {
+          "swanish": "Þe Sile ƿill sceen.",
+          "kanish": "The sun will shine."
+        }
+      }
+    },
+    "endings": {
+      "present3sg": "es",
+      "presentOther": "",
+      "pastWeak": "ode",
+      "pastParticipleWeak": {
+        "prefix": "ge",
+        "suffix": "od"
+      },
+      "pastParticipleStrong": {
+        "prefix": "ge",
+        "suffix": "en"
+      },
+      "presentParticiple": "ung"
+    },
+    "noGePrefix": [
+      "be",
+      "for",
+      "ge"
+    ],
+    "weakVerbs": [
+      {
+        "stem": "sceen",
+        "past": "sceenode",
+        "pastParticiple": "gesceenod",
+        "kanish": "shine"
+      },
+      {
+        "stem": "jump",
+        "past": "jumpode",
+        "pastParticiple": "gejumpod",
+        "kanish": "jump"
+      },
+      {
+        "stem": "ƿalk",
+        "past": "ƿalkode",
+        "pastParticiple": "geƿalkod",
+        "kanish": "walk"
+      },
+      {
+        "stem": "scout",
+        "past": "scoutode",
+        "pastParticiple": "gescoutod",
+        "kanish": "shout"
+      },
+      {
+        "stem": "lif",
+        "past": "lifode",
+        "pastParticiple": "gelifod",
+        "kanish": "live"
+      },
+      {
+        "stem": "stop",
+        "past": "stopode",
+        "pastParticiple": "gestopod",
+        "kanish": "stop"
+      }
+    ],
+    "strongVerbs": [
+      {
+        "ablaut": "i – o – i",
+        "stem": "ryd",
+        "past": "rode",
+        "pastParticiple": "geriden",
+        "kanish": "ride"
+      },
+      {
+        "ablaut": "i – a – u",
+        "stem": "sing",
+        "past": "sang",
+        "pastParticiple": "gesungen",
+        "kanish": "sing"
+      },
+      {
+        "ablaut": "e – a – e",
+        "stem": "gife",
+        "past": "gaf",
+        "pastParticiple": "gegifen",
+        "kanish": "give"
+      },
+      {
+        "ablaut": "a – oo – a",
+        "stem": "stand",
+        "past": "stood",
+        "pastParticiple": "gestanden",
+        "kanish": "stand"
+      },
+      {
+        "ablaut": "i – o – i",
+        "stem": "ris",
+        "past": "ros",
+        "pastParticiple": "gerisen",
+        "kanish": "rise"
+      },
+      {
+        "ablaut": "u – a – u",
+        "stem": "cum",
+        "past": "cumin",
+        "pastParticiple": "gecumen",
+        "kanish": "come"
+      },
+      {
+        "ablaut": "o – e – o",
+        "stem": "hold",
+        "past": "held",
+        "pastParticiple": "geholden",
+        "kanish": "hold"
+      }
+    ],
+    "be": {
+      "1st person singular": {
+        "present": "am",
+        "past": "ƿas",
+        "pastParticiple": "gebeen",
+        "kanish": "I am / I was / I have been"
+      },
+      "3rd person singular": {
+        "present": "is",
+        "past": "ƿas",
+        "pastParticiple": "gebeen",
+        "kanish": "he is / he was / he has been"
+      },
+      "2nd person and plurals": {
+        "present": "aren",
+        "past": "ƿere",
+        "pastParticiple": "gebeen",
+        "kanish": "you are / you were / you have been"
+      }
+    },
+    "haf": {
+      "1st person singular": {
+        "present": "haf",
+        "past": "hed",
+        "pastParticiple": "gehed",
+        "kanish": "I have / I had / I have had"
+      },
+      "3rd person singular": {
+        "present": "hef",
+        "past": "hed",
+        "pastParticiple": "gehed",
+        "kanish": "he has / he had / he has had"
+      },
+      "2nd person and plurals": {
+        "present": "haf",
+        "past": "hed",
+        "pastParticiple": "gehed",
+        "kanish": "you have / you had / you have had"
+      }
+    },
+    "modals": {
+      "ƿill": {
+        "present": {
+          "form": "ƿill",
+          "kanish": "will"
+        },
+        "past": {
+          "form": "ƿold",
+          "kanish": "would"
+        }
+      },
+      "scall": {
+        "present": {
+          "form": "scall",
+          "kanish": "shall"
+        },
+        "past": {
+          "form": "scold",
+          "kanish": "should"
+        }
+      },
+      "mae": {
+        "present": {
+          "form": "mae",
+          "kanish": "may"
+        }
+      },
+      "cannas": {
+        "present": {
+          "form": "cannas",
+          "kanish": "cannot"
+        }
+      }
+    },
+    "notes": [
+      "A verb with the prefix be-, for- or ge- does not take ge- in the past participle. Same goes for strong verbs.",
+      "Strong verbs form the past and the past participle by ablaut.",
+      "Modals arent declined."
+    ]
+  },
+  "wordOrder": [
+    {
+      "rule": "Rule 1",
+      "text": "In a main clause the finite verb occupies the second position. The first position may hold the subject or another element, such as an adverb of time. When another element is first, the subject follows the finite verb.",
+      "examples": [
+        {
+          "label": "Subject first",
+          "swanish": "Þe Sile ƿill sceen.",
+          "kanish": "The sun will shine.",
+          "slots": {
+            "First position": "Þe Sile",
+            "Second position: verb": "ƿill",
+            "Non-finite verb forms": "sceen."
+          }
+        },
+        {
+          "label": "Adverb first",
+          "swanish": "Erelong ƿill þe rain stop.",
+          "kanish": "Soon the rain will stop.",
+          "slots": {
+            "First position": "Erelong",
+            "Second position: verb": "ƿill",
+            "Subject (when not first)": "þe rain",
+            "Non-finite verb forms": "stop."
+          }
+        },
+        {
+          "label": "Adverb first",
+          "swanish": "A þe morroƿ ƿill þe Sile sceen.",
+          "kanish": "Tomorrow the sun will shine.",
+          "slots": {
+            "First position": "A þe morroƿ",
+            "Second position: verb": "ƿill",
+            "Subject (when not first)": "þe Sile",
+            "Non-finite verb forms": "sceen."
+          }
+        }
+      ]
+    },
+    {
+      "rule": "Rule 2",
+      "text": "When the verb phrase contains an auxiliary (hef, is, ƿill), the auxiliary is the finite verb in second position, and the participle or infinitive stands at the end of the clause. Verb particles such as up, dune and hen also stand at the end.",
+      "examples": [
+        {
+          "label": "Perfect",
+          "swanish": "Þe Sile hef agen gesceenod.",
+          "kanish": "The sun has shone again.",
+          "slots": {
+            "First position": "Þe Sile",
+            "Second position: verb": "hef",
+            "Adverb": "agen",
+            "Clause end": "gesceenod."
+          }
+        },
+        {
+          "label": "Progressive",
+          "swanish": "Þe Sile is nue risung.",
+          "kanish": "The sun is rising now.",
+          "slots": {
+            "First position": "Þe Sile",
+            "Second position: verb": "is",
+            "Adverb": "nue",
+            "Clause end": "risung."
+          }
+        },
+        {
+          "label": "Particle",
+          "swanish": "Þe muser cit jumpode up.",
+          "kanish": "The kitten jumped up.",
+          "slots": {
+            "First position": "Þe muser cit",
+            "Second position: verb": "jumpode",
+            "Clause end": "up."
+          }
+        }
+      ]
+    },
+    {
+      "rule": "Rule 3",
+      "text": "In a subordinate clause, the finite verb stands at the end.",
+      "examples": [
+        {
+          "label": "Main clause",
+          "swanish": "Hyinglic stopes þe rain.",
+          "kanish": "Soon the rain stops."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Ik higt, þat þe rain hyinglic stopes.",
+          "kanish": "I hope that the rain stops soon."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Ik ƿill go, if þe rain stopes.",
+          "kanish": "I will go if the rain stops."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Þe muser cit lakes, hƿen þe Sile sceenes.",
+          "kanish": "The kitten plays when the sun shines."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Þe muser cit is happy, for þe rain gestopod hef.",
+          "kanish": "The kitten is happy because the rain has stopped."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Þe folks scoutode, for þat þe muser cit jumpode.",
+          "kanish": "The people shouted because the kitten jumped."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Þe folks aren happy, sins þe Sile sceenes.",
+          "kanish": "The people are happy because the sun shines."
+        }
+      ]
+    },
+    {
+      "rule": "Rule 4",
+      "text": "In a yes/no question and in a command, the finite verb stands first. In a question with a question word, the question word stands first and the finite verb second.",
+      "examples": [
+        {
+          "label": "Yes/no question",
+          "swanish": "Sceenes þe Sile?",
+          "kanish": "Does the sun shine?"
+        },
+        {
+          "label": "Yes/no question",
+          "swanish": "Hef þe Sile gesceenod?",
+          "kanish": "Has the sun shone?"
+        },
+        {
+          "label": "Question word",
+          "swanish": "Hƿen ƿill þe rain stop?",
+          "kanish": "When will the rain stop?"
+        },
+        {
+          "label": "Question word",
+          "swanish": "Hƿic muser cit jumpode?",
+          "kanish": "Which kitten jumped?"
+        },
+        {
+          "label": "Command",
+          "swanish": "Go hen!",
+          "kanish": "Go away!"
+        }
+      ]
+    },
+    {
+      "rule": "Rule 5",
+      "text": "A subordinate clause at the start of a sentence takes the first position, so the finite verb of the main clause follows it directly.",
+      "examples": [
+        {
+          "label": "Subordinate clause first",
+          "swanish": "Hƿen þe Sile sceenes, lakes þe muser cit.",
+          "kanish": "When the sun shines, the kitten plays."
+        },
+        {
+          "label": "Subordinate clause first",
+          "swanish": "If þe rain stopes, ƿill ik go.",
+          "kanish": "If the rain stops, I will go."
+        }
+      ]
+    },
+    {
+      "rule": "Rule 6",
+      "text": "In a subordinate clause, a verb particle stands directly before the final verb.",
+      "examples": [
+        {
+          "label": "Particle",
+          "swanish": "Þe folks scoutode, for þat þe muser cit up jumpode.",
+          "kanish": "The people shouted because the kitten jumped up."
+        }
+      ]
+    },
+    {
+      "rule": "Rule 7",
+      "text": "In a main clause, not stands at the end, or directly before a participle, infinitive or particle at the end. In a subordinate clause, not stands directly before the final verb.",
+      "examples": [
+        {
+          "label": "Main clause",
+          "swanish": "Þe Sile sceenes not.",
+          "kanish": "The sun does not shine."
+        },
+        {
+          "label": "Main clause",
+          "swanish": "Þe Sile hef not gesceenod.",
+          "kanish": "The sun has not shone."
+        },
+        {
+          "label": "Subordinate clause",
+          "swanish": "Ik ƿill go, if þe rain not stopes.",
+          "kanish": "I will go if the rain does not stop."
+        }
+      ]
+    },
+    {
+      "rule": "Rule 8",
+      "text": "A relative clause is introduced by þat, which takes the case of its role in the relative clause (section 6). The finite verb stands at the end.",
+      "examples": [
+        {
+          "label": "Relative clause",
+          "swanish": "Þe muser cit, þat in þem rain lakes, is happy.",
+          "kanish": "The kitten that plays in the rain is happy."
+        },
+        {
+          "label": "Relative clause",
+          "swanish": "Þe muser cit, þaten hoo at litode, is happy.",
+          "kanish": "The kitten that she looked at is happy."
+        }
+      ]
+    },
+    {
+      "rule": "Note",
+      "text": "Swanish has no auxiliary do. Questions and negation use the main verb itself (Sceenes þe Sile? Þe Sile sceenes not.).",
+      "examples": []
+    }
+  ],
+  "prepositions": {
+    "rule": "Each preposition governs one case.",
+    "list": [
+      {
+        "preposition": "atot",
+        "meaning": "onto",
+        "case": "accusative",
+        "example": {
+          "swanish": "Þe muser cit jumpode atot þen beed.",
+          "kanish": "The kitten jumped onto the table."
+        }
+      },
+      {
+        "preposition": "intot",
+        "meaning": "into",
+        "case": "accusative",
+        "example": {
+          "swanish": "Hoo ƿalkode intot þen rain.",
+          "kanish": "She walked into the rain."
+        }
+      },
+      {
+        "preposition": "in",
+        "meaning": "in",
+        "case": "dative",
+        "example": {
+          "swanish": "Hoo ƿalkode in þem rain.",
+          "kanish": "She walked in the rain."
+        }
+      },
+      {
+        "preposition": "ef",
+        "meaning": "of",
+        "case": "dative",
+        "example": {
+          "swanish": "Sum ef þem folken scoutode.",
+          "kanish": "Some of the people shouted."
+        }
+      },
+      {
+        "preposition": "bi",
+        "meaning": "by",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit ƿalkode bi þem beed.",
+          "kanish": "The kitten walked by the table."
+        }
+      },
+      {
+        "preposition": "anlong",
+        "meaning": "along",
+        "case": "accusative",
+        "example": {
+          "swanish": "Hoo ƿalkode anlong þen see.",
+          "kanish": "She walked along the sea."
+        }
+      },
+      {
+        "preposition": "abute",
+        "meaning": "around",
+        "case": "accusative",
+        "example": {
+          "swanish": "Hoo litode abute þen beed.",
+          "kanish": "She looked around the table."
+        }
+      },
+      {
+        "preposition": "tot",
+        "meaning": "to",
+        "case": "dative",
+        "example": {
+          "swanish": "Hoo ƿalkode tot þem beed.",
+          "kanish": "She walked to the table."
+        }
+      },
+      {
+        "preposition": "at",
+        "meaning": "at",
+        "case": "accusative",
+        "example": {
+          "swanish": "Hoo litode at þen muser cit.",
+          "kanish": "She looked at the kitten."
+        }
+      },
+      {
+        "preposition": "ƿiþ",
+        "meaning": "with",
+        "case": "dative",
+        "example": {
+          "swanish": "Hoo ƿalkode ƿiþ þem muser cit.",
+          "kanish": "She walked with the kitten."
+        }
+      },
+      {
+        "preposition": "toƿard",
+        "meaning": "toward",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit ƿalkode toƿard þem beed.",
+          "kanish": "The kitten walked toward the table."
+        }
+      },
+      {
+        "preposition": "ƿiþute",
+        "meaning": "without",
+        "case": "dative",
+        "example": {
+          "swanish": "Hoo ƿalkode ƿiþute þem muser cit.",
+          "kanish": "She walked without the kitten."
+        }
+      },
+      {
+        "preposition": "a",
+        "meaning": "on",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes a þem beed.",
+          "kanish": "The kitten plays on the table."
+        }
+      },
+      {
+        "preposition": "under",
+        "meaning": "under",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes under þem beed.",
+          "kanish": "The kitten plays under the table."
+        }
+      },
+      {
+        "preposition": "siþe",
+        "meaning": "after",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes siþe þem rain.",
+          "kanish": "The kitten plays after the rain."
+        }
+      },
+      {
+        "preposition": "for",
+        "meaning": "for",
+        "case": "accusative",
+        "example": {
+          "swanish": "Hoo sang for þen muser cit.",
+          "kanish": "She sang for the kitten."
+        }
+      },
+      {
+        "preposition": "nige",
+        "meaning": "near",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes nige þem beed.",
+          "kanish": "The kitten plays near the table."
+        }
+      },
+      {
+        "preposition": "agen",
+        "meaning": "against",
+        "case": "accusative",
+        "example": {
+          "swanish": "Hoo ƿalkode agen þen rain.",
+          "kanish": "She walked against the rain."
+        }
+      },
+      {
+        "preposition": "among",
+        "meaning": "among",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes among þem folken.",
+          "kanish": "The kitten plays among the people."
+        }
+      },
+      {
+        "preposition": "atƿeen",
+        "meaning": "between",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes atƿeen þem beeden.",
+          "kanish": "The kitten plays between the tables."
+        }
+      },
+      {
+        "preposition": "þƿart",
+        "meaning": "across",
+        "case": "accusative",
+        "example": {
+          "swanish": "Þe muser cit ƿalkode þƿart þen beed.",
+          "kanish": "The kitten walked across the table."
+        }
+      },
+      {
+        "preposition": "beyond",
+        "meaning": "beyond",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit lakes beyond þem see.",
+          "kanish": "The kitten plays beyond the sea."
+        }
+      },
+      {
+        "preposition": "of",
+        "meaning": "off",
+        "case": "dative",
+        "example": {
+          "swanish": "Þe muser cit jumpode of þem beed.",
+          "kanish": "The kitten jumped off the table."
+        }
+      },
+      {
+        "preposition": "anent",
+        "meaning": "about",
+        "case": "dative",
+        "example": {
+          "swanish": "Hoo spoke anent þem muser cit.",
+          "kanish": "She spoke about the kitten."
+        }
+      }
+    ]
+  },
+  "glossedSentences": [
+    {
+      "words": [
+        "Þe",
+        "torgte",
+        "Sile",
+        "sceenes."
+      ],
+      "gloss": [
+        "the (nom.)",
+        "bright (weak)",
+        "sun",
+        "shines (3rd sg.)"
+      ],
+      "kanish": "The bright sun shines."
+    },
+    {
+      "words": [
+        "Sum",
+        "ef",
+        "þem",
+        "folken",
+        "scoutode."
+      ],
+      "gloss": [
+        "some",
+        "of",
+        "the (dat. pl.)",
+        "people",
+        "shouted"
+      ],
+      "kanish": "Some of the people shouted."
+    },
+    {
+      "words": [
+        "Þe",
+        "muser cit",
+        "jumpode",
+        "atot",
+        "þen",
+        "beed."
+      ],
+      "gloss": [
+        "the (nom.)",
+        "kitten",
+        "jumped",
+        "onto",
+        "the (acc.)",
+        "table"
+      ],
+      "kanish": "The kitten jumped onto the table."
+    },
+    {
+      "words": [
+        "Erelong",
+        "ƿill",
+        "þe",
+        "rain",
+        "stop."
+      ],
+      "gloss": [
+        "soon",
+        "will (2nd position)",
+        "the (nom.)",
+        "rain",
+        "stop (clause-final)"
+      ],
+      "kanish": "Soon the rain will stop."
+    },
+    {
+      "words": [
+        "Hoo",
+        "ƿalkode",
+        "intot",
+        "þen",
+        "rain."
+      ],
+      "gloss": [
+        "she",
+        "walked",
+        "into",
+        "the (acc.)",
+        "rain"
+      ],
+      "kanish": "She walked into the rain."
+    },
+    {
+      "words": [
+        "Hoo",
+        "ƿalkode",
+        "in",
+        "þem",
+        "rain."
+      ],
+      "gloss": [
+        "she",
+        "walked",
+        "in",
+        "the (dat.)",
+        "rain"
+      ],
+      "kanish": "She walked in the rain."
+    }
+  ],
+  "numbers": {
+    "list": [
+      {
+        "value": 1,
+        "cardinal": "oon",
+        "ordinal": "first"
+      },
+      {
+        "value": 2,
+        "cardinal": "tƿein",
+        "ordinal": "secounde"
+      },
+      {
+        "value": 3,
+        "cardinal": "þre",
+        "ordinal": "þrite"
+      },
+      {
+        "value": 4,
+        "cardinal": "foƿer",
+        "ordinal": "feorþe"
+      },
+      {
+        "value": 5,
+        "cardinal": "fif",
+        "ordinal": "fifþe"
+      },
+      {
+        "value": 6,
+        "cardinal": "six",
+        "ordinal": "sixþe"
+      },
+      {
+        "value": 7,
+        "cardinal": "seven",
+        "ordinal": "sevenþe"
+      },
+      {
+        "value": 8,
+        "cardinal": "eight",
+        "ordinal": "eightþe"
+      },
+      {
+        "value": 9,
+        "cardinal": "nine",
+        "ordinal": "nineþe"
+      },
+      {
+        "value": 10,
+        "cardinal": "ten",
+        "ordinal": "tenþ"
+      },
+      {
+        "value": 11,
+        "cardinal": "enleven",
+        "ordinal": "enlevenþe"
+      },
+      {
+        "value": 12,
+        "cardinal": "tƿelf",
+        "ordinal": "tƿelfþe"
+      },
+      {
+        "value": 13,
+        "cardinal": "þrittene",
+        "ordinal": "þrittenþe"
+      },
+      {
+        "value": 14,
+        "cardinal": "foƿertene",
+        "ordinal": "foƿertenþe"
+      },
+      {
+        "value": 15,
+        "cardinal": "fiftene",
+        "ordinal": "fiftenþe"
+      },
+      {
+        "value": 16,
+        "cardinal": "sixtene",
+        "ordinal": "sixtenþe"
+      },
+      {
+        "value": 17,
+        "cardinal": "seventene",
+        "ordinal": "seventenþe"
+      },
+      {
+        "value": 18,
+        "cardinal": "eightene",
+        "ordinal": "eightenþe"
+      },
+      {
+        "value": 19,
+        "cardinal": "ninetene",
+        "ordinal": "ninetenþe"
+      },
+      {
+        "value": 20,
+        "cardinal": "tƿenti",
+        "ordinal": "tƿentiþe"
+      },
+      {
+        "value": 30,
+        "cardinal": "þritti",
+        "ordinal": "þrittiþe"
+      },
+      {
+        "value": 40,
+        "cardinal": "foƿerti",
+        "ordinal": "foƿertiþe"
+      },
+      {
+        "value": 50,
+        "cardinal": "fifti",
+        "ordinal": "fiftiþe"
+      },
+      {
+        "value": 60,
+        "cardinal": "sixti",
+        "ordinal": "sixtiþe"
+      },
+      {
+        "value": 70,
+        "cardinal": "seventi",
+        "ordinal": "seventiþe"
+      },
+      {
+        "value": 80,
+        "cardinal": "eighti",
+        "ordinal": "eightiþe"
+      },
+      {
+        "value": 90,
+        "cardinal": "nineti",
+        "ordinal": "ninetiþe"
+      },
+      {
+        "value": 100,
+        "cardinal": "hundred",
+        "ordinal": "hundredþe"
+      },
+      {
+        "value": 1000,
+        "cardinal": "þousund",
+        "ordinal": "þousundþe"
+      },
+      {
+        "value": 1000000,
+        "cardinal": "sunþou",
+        "ordinal": "sunþouþe"
+      },
+      {
+        "value": 1000000000,
+        "cardinal": "sunþoubold",
+        "ordinal": "sunþouboldþe"
+      }
+    ],
+    "notes": [
+      "Ordinals are abbreviated to the numeral and a full stop: 1. (first), 9. (nineþe), 90. (ninetiþe).",
+      "Numbers are written together as one word, like compound nouns: 21 tƿentioon, 345 þrehundredfoƿertifif, 1200 þousundtƿeinhundred, 2000000 tƿeinsunþou. In an ordinal only the last part changes: 21. tƿentifirst."
+    ]
+  },
+  "calendar": {
+    "months": [
+      {
+        "name": "Geƿl",
+        "other": "",
+        "dates": "Yule, winter solstice + 1 day"
+      },
+      {
+        "name": "Miþvan",
+        "other": "Aftergeƿl",
+        "dates": "End of Yule to 21 Mithalvan"
+      },
+      {
+        "name": "Siþvan",
+        "other": "Soalmonþ",
+        "dates": "22 Mithalvan to 20 Sithvan"
+      },
+      {
+        "name": "Raþtre",
+        "other": "Reeþmonþ",
+        "dates": "21 Sithvan to 22 Ungertre"
+      },
+      {
+        "name": "Miþtre",
+        "other": "Lentmonþ",
+        "dates": "23 Ungertre to 21 Mithaltre"
+      },
+      {
+        "name": "Siþtre",
+        "other": "Þrimilk",
+        "dates": "22 Mithaltre to 21 Sithtre"
+      },
+      {
+        "name": "Raþbrun",
+        "other": "Ereliþe",
+        "dates": "22 Sithtre to 20 Ungerbruni"
+      },
+      {
+        "name": "Liþe",
+        "other": "",
+        "dates": "Summer solstice + 2 days (+3 during leap years)"
+      },
+      {
+        "name": "Miþbrun",
+        "other": "Afterliþe",
+        "dates": "End of Lithe to 23 Mithalbruni"
+      },
+      {
+        "name": "Siþbrun",
+        "other": "Lammasmonþ",
+        "dates": "24 Mithalbruni to 22 Sithbruni"
+      },
+      {
+        "name": "Raþgull",
+        "other": "Harfestmonþ",
+        "dates": "23 Sithbruni to 21 Ungergull"
+      },
+      {
+        "name": "Miþgull",
+        "other": "Ƿinterfulþ",
+        "dates": "22 Ungergull to 21 Mithalgull"
+      },
+      {
+        "name": "Siþgull",
+        "other": "Blootmonþ",
+        "dates": "22 Mithalgull to 20 Sithgull"
+      },
+      {
+        "name": "Raþvan",
+        "other": "Eregeƿl",
+        "dates": "21 Sithgull to Yule Eve"
+      }
+    ],
+    "eras": [
+      {
+        "era": "Geres Afterkinhelmung (GA)",
+        "meaning": "Years after crowning, Epoch of calendar"
+      }
+    ]
+  }
+}
