@@ -178,6 +178,14 @@
     resize: vertical;
   }
 
+  #kanish::placeholder {
+    color: #888;
+  }
+
+  #kanish:focus::placeholder {   /* gone as soon as the box is clicked */
+    color: transparent;
+  }
+
   #result {
     min-height: 8.5em;
     padding: 4px 6px;
@@ -390,7 +398,7 @@
   <div class="form">
     <label class="h" for="kanish">Enter Kanish text:</label>
     <div class="h">Swanish: <button type="button" id="speak" title="Read the Swanish aloud" hidden>Listen</button></div>
-    <textarea id="kanish" spellcheck="false">The kitten jumped onto the table.</textarea>
+    <textarea id="kanish" spellcheck="false" placeholder="The quick brown fox jumped over the lazy dog..."></textarea>
     <div id="result">
       <div id="output" aria-live="polite">Loading...</div>
       <div id="ipa" title="Pronunciation (IPA)"></div>
