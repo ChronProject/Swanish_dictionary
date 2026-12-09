@@ -1919,8 +1919,24 @@ class Gen {
       return { w: text || tok.text, kanish: tok.text, paren: tok.paren };
     return { w: text || (tok.tags.has('ProperNoun') ? tok.text : tok.word), kanish: tok.text, unk: true, paren: tok.paren };
   }
+  // "please": kindlic askode when it opens the sentence, queem elsewhere; the other one is offered too,
+  // and the reader's pick holds for please in the same place
+  pleaseChoice(front) {
+    const list = this.L.byKanish.get('please') || [];
+    const order = front ? ['phrase', 'interjection'] : ['interjection', 'phrase'];
+    const entries = [...new Set(order.map(p => list.find(x => x.pos.has(p))).filter(Boolean))];
+    if (!entries.length) return null;
+    const key = front ? 'please (at the start)' : 'please (in the sentence)';
+    const pref = this.L.prefs.get(key)?.toLowerCase();
+    const entry = entries.find(e => e.sw.toLowerCase() === pref) || entries[0];
+    return { entry, key, alts: entries.filter(e => e !== entry).map(e => e.sw) };
+  }
   lex(tok, pos, keys) {
-    if (tok?.forced) return { entry: tok.forced, key: tok.word, alts: [] };   // queem inside the clause
+    if (tok?.forced) {   // queem inside the clause
+      const hit = this.pleaseChoice(false) || { entry: tok.forced, key: tok.word, alts: [] };
+      tok.choiceKey = hit.key;
+      return hit;
+    }
     if (tok?.month) return null;   // "in May": kept as written
     if (tok?.tags?.has('Ordinal')) pos = (pos || POS_WORDS).filter(p => p !== 'noun');   // "came second": not braid
     // "yule" is geƿl, "Yule" inside the sentence is Geƿl; the first word of a sentence says nothing
@@ -2445,8 +2461,9 @@ function takePlease(part, L) {
 }
 
 function placePlease(got, { tok, where, comma }, gen, L) {
-  const e = pleaseEntry(L, where === 'front');
-  const word = e ? gen.w(e.sw, tok) : gen.unknown(tok);
+  const hit = gen.pleaseChoice(where === 'front');
+  if (hit) tok.choiceKey = hit.key;
+  const word = hit ? gen.w(hit.entry.sw, tok, hit.alts) : gen.unknown(tok);
   if (where === 'front') got.unshift(word, ...(comma ? [{ p: ',' }] : []));
   else if (where === 'afterWh') {
     const at = got.findIndex(x => x.w);
