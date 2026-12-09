@@ -1085,11 +1085,16 @@ class Parser {
       const negFirst = this.peek()?.neg ? !!this.next() : false;   // "When didn't the kitten jump?"
       c.subject = this.parseNP({ subject: true, afterBe: !!fin.be, afterDo: !!(fin.do || fin.modal) });
       c.chain = this.parseChain(fin, negFirst);
-    } else if (!c.front.length && !c.wh && this.imperativeAt(this.i)) {   // Go away!
+    } else if ((!c.front.length || this.afterFrontComma()) && !c.wh && this.imperativeAt(this.i)) {   // Go away!
       c.imperative = true;
       c.chain = this.parseChain();
     } else {
       c.subject = this.parseNP({ subject: true });
+      // "The king, who is old, sleeps.": after the comma compromise read sleeps as a noun; it is the verb
+      const v = this.peek();
+      if (v && this.t[this.i - 1]?.comma && v.isNoun && !v.pron && !this.isVerbTok(v)
+        && ((v.tags.has('Plural') && /s$/.test(v.word)) || (c.subject?.number === 'plural' && !v.tags.has('Plural')))
+        && lookup(this.L, enRoots(v.word), ['verb']) && !this.finiteAhead(this.i + 1)) this.asVerb(v, 'PresentTense');
       // "The king that day said no.": the time phrase goes after the verb
       if (this.timeNPAt(this.i) && this.isFinite(this.t[this.i + this.timeNPAt(this.i)])) c.preTime = this.parseTimeNP();
       c.chain = this.parseChain();
@@ -1187,6 +1192,12 @@ class Parser {
     return true;
   }
 
+  // "When I go, (please) follow me": the command starts after the fronted clause's comma
+  afterFrontComma() {
+    const p = this.t[this.i - 1];
+    return !!p && (p.comma || (!!p.forced && !!this.t[this.i - 2]?.comma));
+  }
+
   imperativeAt(i) {
     const t = this.t[i];
     if (!t) return false;
@@ -1256,12 +1267,14 @@ class Parser {
       const t = this.peek();
       if (!t) break;
       const last = toks[toks.length - 1];
+      // "When I can, help me": the comma ends the chain; not "He was, sadly, killed"
+      if (last?.comma && this.t[this.i - 1] === last && !this.adverbAt(this.i)) break;
       if (t.neg) {
         if (last && !this.isAux(last)) break;   // "who sang not walk": not belongs to what follows
         neg = true; this.i++; continue;
       }
       // "go find", "come play": the second verb is an infinitive
-      if (last && !this.isAux(last) && ['go', 'come'].includes(last.root) && toks.length && !t.tags.has('PastTense')
+      if (last && !last.comma && !this.isAux(last) && ['go', 'come'].includes(last.root) && toks.length && !t.tags.has('PastTense')
         && !t.tags.has('Gerund') && !t.prepEntry && !t.isParticle
         // "He came last.": an adjective with nothing after it is not "to last"
         && !((t.isAdj || t.isAdv || lookup(this.L, [t.word], ['adjective', 'adverb'])) && !this.startsNP(this.i + 1))
@@ -1413,6 +1426,19 @@ class Parser {
           && this.npThenFinite(this.i) && (!opts.stopAtVerb || this.finiteAhead(this.finiteFrom(this.i) + 1))) {
           items.push({ kind: 'sub', clause: this.parseSub({ zeroThat: true, stopAtVerb: opts.stopAtVerb }) });
           continue;
+        }
+        // "The king who is old sleeps": the adjective is the relative clause's, sleeps the main clause's verb
+        if (opts.stopAtVerb && opts.rel && c.chain?.main?.be && !items.length && this.isAdjTok(t) && !t.comma) {
+          let k = this.i + 1;   // "old and wise sleeps"
+          while (!this.t[k - 1].comma && (this.isAdjTok(this.t[k]) || (this.t[k]?.coord && this.isAdjTok(this.t[k + 1])))) k++;
+          const v = this.t[k];
+          if (v && !this.t[k - 1].comma && v.isNoun && !v.pron
+            && ((v.tags.has('Plural') && /s$/.test(v.word)) || (c.antecedent?.number === 'plural' && !v.tags.has('Plural')))
+            && lookup(this.L, enRoots(v.word), ['verb']) && !this.finiteAhead(k + 1)) {
+            while (this.i < k) items.push({ kind: this.peek().coord ? 'conj' : 'adj', tok: this.next() });
+            this.asVerb(v, 'PresentTense');
+            break;
+          }
         }
         const np = this.parseNP({ stopAtVerb: opts.stopAtVerb });
         if (np) { items.push(np); continue; }
@@ -2042,7 +2068,7 @@ class Gen {
       const end = [...neg, ...particles, ...vg.nonfinite, ...coordParts];
       if (c.imperative) {
         const we = c.letUs ? [this.w(this.G.pronouns.find(p => /^we\b/i.test(p.kanish)).forms.nominative)] : [];
-        out = [vg.finite, ...we, ...advs, ...middle, ...end];
+        out = [...c.front.flatMap(f => this.genFront(f)), vg.finite, ...we, ...advs, ...middle, ...end];
       } else if (c.wh) {
         out = [...this.genWh(c), vg.finite, ...subj, ...advs, ...middle, ...end];
       } else if (c.question) {
@@ -2406,14 +2432,14 @@ function takePlease(part, L) {
   if (k < 0) return null;
   const t = part[k], prev = part[k - 1];
   const comma = t.comma || !!prev?.comma;
-  if (prev) prev.comma = false;
   const where = k === 0 ? 'front' : k === 1 && WH_EN.has(prev.word) ? 'afterWh' : k === part.length - 1 ? 'end' : null;
+  // "When I go, please don't follow me": the comma before it still ends the fronted clause
   if (!where) {
     t.comma = false;
     t.forced = pleaseEntry(L, false);
     return null;
   }
-  if (prev) prev.end = prev.end || t.end;
+  if (prev) { prev.comma = false; prev.end = prev.end || t.end; }
   part.splice(k, 1);
   return { tok: t, where, comma };
 }
