@@ -727,6 +727,12 @@ $('look').addEventListener('submit', e => {
   showWords();
   go('dictionary');
 });
+// ?q=word&in=swanish, as the Chron search links here: look the word up
+const asked = new URLSearchParams(location.search);
+if (asked.get('q')) {
+  $('query').value = asked.get('q');
+  if (asked.get('in') === 'swanish') $('direction').value = 'swanish';
+}
 showWords();
 $('stats').textContent = dictionary.entries.length.toLocaleString('en');
 
